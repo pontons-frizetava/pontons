@@ -8,11 +8,14 @@ import { openCallModal } from '../lib/callModal'
 import { Container } from './Container'
 import { navLinks } from '../data/navLinks'
 import { navLinksEn } from '../i18n/content.en'
+import { navLinksRu } from '../i18n/content.ru'
 import { useT } from '../i18n/ui'
 import { useLanguage } from '../lib/LanguageContext'
 import { useScrollPosition } from '../hooks/useScrollPosition'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useLockBodyScroll } from '../hooks/useLockBodyScroll'
+
+const navLinksByLang = { en: navLinksEn, ru: navLinksRu }
 
 export function Navbar() {
   const scrolled = useScrollPosition(30)
@@ -21,7 +24,7 @@ export function Navbar() {
   useLockBodyScroll(open)
   const t = useT()
   const { language } = useLanguage()
-  const label = (link) => (language === 'en' ? navLinksEn[link.href] : link.label)
+  const label = (link) => navLinksByLang[language]?.[link.href] ?? link.label
 
   return (
     <header

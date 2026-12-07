@@ -8,15 +8,18 @@ import { ServiceCard } from '../components/ServiceCard'
 import { ServiceModal } from '../components/ServiceModal'
 import { services } from '../data/services'
 import { servicesEn } from '../i18n/content.en'
+import { servicesRu } from '../i18n/content.ru'
 import { translateList } from '../i18n/translate'
 import { useT } from '../i18n/ui'
 import { useLanguage } from '../lib/LanguageContext'
+
+const servicesByLang = { en: servicesEn, ru: servicesRu }
 
 export function Services() {
   const [activeService, setActiveService] = useState(null)
   const t = useT()
   const { language } = useLanguage()
-  const translatedServices = translateList(services, servicesEn, language)
+  const translatedServices = translateList(services, servicesByLang[language], language)
 
   return (
     <section id="pakalpojumi" className="relative overflow-hidden py-24 md:py-32">

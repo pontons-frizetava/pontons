@@ -5,8 +5,11 @@ import { Reveal } from '../components/Reveal'
 import { GlowLines } from '../components/GlowLines'
 import { contactInfo } from '../data/contactInfo'
 import { contactDaysEn } from '../i18n/content.en'
+import { contactDaysRu } from '../i18n/content.ru'
 import { useT } from '../i18n/ui'
 import { useLanguage } from '../lib/LanguageContext'
+
+const contactDaysByLang = { en: contactDaysEn, ru: contactDaysRu }
 
 // No public email address yet, so there is deliberately no E-pasts row here — only add one back
 // once contactInfo.email actually exists.
@@ -26,6 +29,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(
 export function Contact() {
   const t = useT()
   const { language } = useLanguage()
+  const daysMap = contactDaysByLang[language]
   const rows = [
     { icon: MapPin, label: t.contact.adrese, value: contactInfo.address },
     { icon: Phone, label: t.contact.telefons, value: contactInfo.phone, href: contactInfo.telHref },
@@ -34,7 +38,7 @@ export function Contact() {
       label: t.contact.darbaLaiks,
       hours: contactInfo.hours.map((row) => ({
         ...row,
-        days: language === 'en' ? contactDaysEn[row.days] || row.days : row.days,
+        days: daysMap?.[row.days] || row.days,
       })),
     },
   ]

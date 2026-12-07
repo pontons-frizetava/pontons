@@ -2,13 +2,15 @@ import { createContext, useContext, useEffect, useState } from 'react'
 
 const LanguageContext = createContext(null)
 
-// Latvian is the salon's default audience — English is opt-in and remembered per browser so a
-// returning visitor doesn't have to switch again.
+const SUPPORTED_LANGUAGES = ['lv', 'en', 'ru']
+
+// Latvian is the salon's default audience — English and Russian are opt-in and remembered per
+// browser so a returning visitor doesn't have to switch again.
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => {
     try {
       const stored = localStorage.getItem('pontons-lang')
-      return stored === 'en' ? 'en' : 'lv'
+      return SUPPORTED_LANGUAGES.includes(stored) ? stored : 'lv'
     } catch {
       return 'lv'
     }
@@ -23,10 +25,8 @@ export function LanguageProvider({ children }) {
     }
   }, [language])
 
-  const toggleLanguage = () => setLanguage((l) => (l === 'lv' ? 'en' : 'lv'))
-
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>
+    <LanguageContext.Provider value={{ language, setLanguage, languages: SUPPORTED_LANGUAGES }}>
       {children}
     </LanguageContext.Provider>
   )

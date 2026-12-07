@@ -7,15 +7,20 @@ import { GalleryItem } from '../components/GalleryItem'
 import { Lightbox } from '../components/Lightbox'
 import { galleryItems } from '../data/gallery'
 import { galleryAltEn } from '../i18n/content.en'
+import { galleryAltRu } from '../i18n/content.ru'
 import { useT } from '../i18n/ui'
 import { useLanguage } from '../lib/LanguageContext'
+
+const galleryAltByLang = { en: galleryAltEn, ru: galleryAltRu }
 
 export function Gallery() {
   const [index, setIndex] = useState(null)
   const t = useT()
   const { language } = useLanguage()
-  const translatedItems =
-    language === 'en' ? galleryItems.map((item) => ({ ...item, alt: galleryAltEn[item.id] || item.alt })) : galleryItems
+  const altMap = galleryAltByLang[language]
+  const translatedItems = altMap
+    ? galleryItems.map((item) => ({ ...item, alt: altMap[item.id] || item.alt }))
+    : galleryItems
 
   const navigate = (delta) => {
     setIndex((current) => (current + delta + translatedItems.length) % translatedItems.length)

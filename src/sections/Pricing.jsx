@@ -7,9 +7,12 @@ import { Reveal } from '../components/Reveal'
 import { PriceCard } from '../components/PriceCard'
 import { priceCategories } from '../data/priceList'
 import { priceCategoriesEn } from '../i18n/content.en'
+import { priceCategoriesRu } from '../i18n/content.ru'
 import { translateCategories } from '../i18n/translate'
 import { useT } from '../i18n/ui'
 import { useLanguage } from '../lib/LanguageContext'
+
+const priceCategoriesByLang = { en: priceCategoriesEn, ru: priceCategoriesRu }
 
 function PhoneNote({ icon: Icon = Phone, children, phone }) {
   return (
@@ -29,7 +32,7 @@ export function Pricing() {
   const [activeCategory, setActiveCategory] = useState('visi')
   const t = useT()
   const { language } = useLanguage()
-  const categories = translateCategories(priceCategories, priceCategoriesEn, language)
+  const categories = translateCategories(priceCategories, priceCategoriesByLang[language], language)
 
   const tabs = [{ id: 'visi', label: t.pricing.tabAll }, ...categories.map((c) => ({ id: c.id, label: c.label }))]
   const visibleCategories =
